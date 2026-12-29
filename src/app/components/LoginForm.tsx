@@ -1,15 +1,17 @@
 import { useState, type FormEvent } from "react";
-import { ArrowRight, Eye, EyeOff, LoaderCircle } from "lucide-react";
+import { ArrowRight, LoaderCircle } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { Marca } from "./Shared";
+import { CampoSenha } from "./CampoSenha";
 
 export function LoginForm({
   configurationMissing = false,
+  alterarSenha,
 }: {
   configurationMissing?: boolean;
+  alterarSenha: () => void;
 }) {
   const [erro, setErro] = useState("");
-  const [visivel, mostrar] = useState(false);
   const [ocupado, carregar] = useState(false);
   async function entrar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -56,24 +58,7 @@ export function LoginForm({
               required
             />
           </label>
-          <label htmlFor="senha">Senha</label>
-          <div className="senha">
-            <input
-              id="senha"
-              type={visivel ? "text" : "password"}
-              name="password"
-              autoComplete="current-password"
-              placeholder="Sua senha"
-              required
-            />
-            <button
-              type="button"
-              onClick={() => mostrar(!visivel)}
-              aria-label={visivel ? "Ocultar senha" : "Mostrar senha"}
-            >
-              {visivel ? <EyeOff /> : <Eye />}
-            </button>
-          </div>
+          <CampoSenha nome="password" rotulo="Senha" dica="Sua senha" />
           {(configurationMissing || erro) && (
             <div role="alert">
               {configurationMissing
@@ -89,6 +74,16 @@ export function LoginForm({
             {ocupado ? "Entrando…" : "Entrar"}
             {ocupado ? <LoaderCircle className="girar" /> : <ArrowRight />}
           </button>
+          {!configurationMissing && (
+            <button
+              type="button"
+              className="texto"
+              onClick={alterarSenha}
+              disabled={ocupado}
+            >
+              Alterar senha
+            </button>
+          )}
         </form>
       </section>
     </main>

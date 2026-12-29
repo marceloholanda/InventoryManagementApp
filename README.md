@@ -9,7 +9,7 @@ Aplicação de estoque em português com React, Vite e Supabase. A página inici
 - Em **Histórico**, abra os detalhes para registrar observações, corrigir a quantidade ou estornar um lançamento com justificativa. Os lançamentos originais permanecem na base.
 - Em **Estoque**, use a edição para arquivar um produto. O filtro **Arquivado** permite reativá-lo.
 - O gráfico mensal conta lançamentos por data da movimentação. O relatório soma os valores com sinal, inclusive estornos. A visão geral considera o estoque ativo.
-- A conta no cabeçalho permite atualizar os dados e sair.
+- Em **Minha conta**, é possível atualizar os dados, alterar a senha e sair. **Alterar senha** também fica na tela de entrada e em `/#alterar-senha`. Informe a senha atual e confirme a nova para entrar com ela.
 
 ## Desenvolvimento
 

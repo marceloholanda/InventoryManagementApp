@@ -14,6 +14,7 @@ import {
   Boxes,
   ChartNoAxesColumn,
   History,
+  KeyRound,
   LayoutGrid,
   LoaderCircle,
   LogOut,
@@ -23,6 +24,7 @@ import {
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { LoginForm } from "./components/LoginForm";
+import { AlterarSenhaDialog } from "./components/AlterarSenhaDialog";
 import { Vinhedo, Pino } from "./components/Vinhedo";
 import { Painel } from "./components/Painel";
 import { PainelEstoque } from "./components/PainelEstoque";
@@ -55,7 +57,13 @@ const telas = {
 };
 const rotas = Object.keys(telas) as Lista["tela"][];
 
-function Sistema({ session }: { session: Session }) {
+function Sistema({
+  session,
+  alterarSenha,
+}: {
+  session: Session;
+  alterarSenha: () => void;
+}) {
   const [base, dados] = useState<Inventario>();
   const [carregando, carregar] = useState(true);
   const [falha, indisponivel] = useState(false);
@@ -346,6 +354,15 @@ function Sistema({ session }: { session: Session }) {
                   <RefreshCw />
                   Atualizar dados
                 </button>
+                <button
+                  onClick={() => {
+                    mostrarConta(false);
+                    alterarSenha();
+                  }}
+                >
+                  <KeyRound />
+                  Alterar senha
+                </button>
                 <button onClick={sair}>
                   <LogOut />
                   Sair
@@ -407,6 +424,23 @@ export default function App() {
   const [sessao, definir] = useState<Session | null | undefined>(
     isSupabaseConfigured ? undefined : null,
   );
+  const [trocarSenha, mostrarTroca] = useState(
+    () => location.hash === "#alterar-senha",
+  );
+  useEffect(() => {
+    const sincronizar = () => mostrarTroca(location.hash === "#alterar-senha");
+    window.addEventListener("hashchange", sincronizar);
+    return () => window.removeEventListener("hashchange", sincronizar);
+  }, []);
+  function fecharTroca() {
+    mostrarTroca(false);
+    if (location.hash === "#alterar-senha")
+      history.replaceState(
+        history.state,
+        "",
+        location.pathname + location.search,
+      );
+  }
   useEffect(() => {
     if (!isSupabaseConfigured) return;
     const { data } = supabase.auth.onAuthStateChange((_event, s) => definir(s));
@@ -415,7 +449,11 @@ export default function App() {
   return (
     <>
       {sessao ? (
-        <Sistema key={sessao.user.id} session={sessao} />
+        <Sistema
+          key={sessao.user.id}
+          session={sessao}
+          alterarSenha={() => mostrarTroca(true)}
+        />
       ) : (
         <div className="login">
           <Vinhedo />
@@ -424,9 +462,15 @@ export default function App() {
               <LoaderCircle className="girar" />
             </div>
           ) : (
-            <LoginForm configurationMissing={!isSupabaseConfigured} />
+            <LoginForm
+              configurationMissing={!isSupabaseConfigured}
+              alterarSenha={() => mostrarTroca(true)}
+            />
           )}
         </div>
+      )}
+      {trocarSenha && isSupabaseConfigured && sessao !== undefined && (
+        <AlterarSenhaDialog email={sessao?.user.email} fechar={fecharTroca} />
       )}
       <Toaster theme="dark" position="top-center" duration={3000} />
     </>
