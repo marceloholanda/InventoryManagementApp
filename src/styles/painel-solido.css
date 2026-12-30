@@ -1,0 +1,299 @@
+/* O painel usa fundo sólido. A paisagem permanece na tela de entrada. */
+html:has(.app),
+body:has(.app) {
+  height: auto;
+  min-height: 100%;
+  overflow: auto;
+  background: #21160f;
+}
+.app {
+  --u: 1px;
+  --card: #302219;
+  --tile: #3a2a1f;
+  --line: #ffffff14;
+  --line2: #ffffff26;
+  --fundo: #2b1e15;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1600px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: clamp(16px, 2.5vw, 40px);
+  background: #21160f;
+}
+.app .top,
+.app .brand,
+.app .user,
+.app .rail,
+.app .chips {
+  position: static;
+  transform: none;
+}
+.app .top,
+.app .brand,
+.app .user,
+.app .barra-painel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.app .top,
+.app .barra-painel {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.app .brand {
+  flex: 1;
+  flex-wrap: wrap;
+}
+.app .brand .logo {
+  font-size: 26px;
+}
+.app .brand .search {
+  display: flex;
+  width: min(390px, 100%);
+  height: 44px;
+}
+.app .pesquisa {
+  max-width: 100%;
+}
+.app .rail {
+  width: auto !important;
+  max-width: 100%;
+  padding: 5px;
+  border-radius: 15px;
+  background: #2b1e15;
+  overflow: auto;
+}
+.app .rail ul,
+.app .chips {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+.app .rail button {
+  width: auto;
+  height: 40px;
+  padding: 0 12px;
+  gap: 8px;
+  border-radius: 10px;
+}
+.app .rail button span {
+  display: inline;
+  opacity: 1;
+  transform: none;
+}
+.app .rail button svg,
+.app .lchip svg {
+  width: 18px;
+  height: 18px;
+}
+.app .rail button .bdg {
+  display: none;
+}
+.app .chips {
+  gap: 8px;
+}
+.app .lchip {
+  height: 40px;
+  padding: 0 16px;
+}
+.app .painel-grade {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "overview overview replenishment"
+    "overview overview recent"
+    "composition monthly monthly";
+  gap: 16px;
+  align-items: stretch;
+}
+.app .painel-grade .card {
+  position: relative;
+  inset: auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0;
+  padding: 18px 20px;
+  border-radius: 18px;
+  backdrop-filter: none;
+  box-shadow: 0 4px 14px #100a0640;
+}
+.app .ov {
+  grid-area: overview;
+  display: flex;
+  flex-direction: column;
+}
+.app .wo {
+  grid-area: replenishment;
+}
+.app .msgs {
+  grid-area: recent;
+}
+.app .var {
+  grid-area: composition;
+}
+.app .bo {
+  grid-area: monthly;
+  min-height: 300px;
+}
+.app .grid4 {
+  flex: 1;
+  grid-template-rows: repeat(2, minmax(140px, 1fr));
+  margin-top: 14px;
+}
+.app .ov .hd {
+  padding: 0;
+}
+.app .wo .row {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.app .msgs .mlist li {
+  min-height: 58px;
+}
+.app .var .donutwrap {
+  justify-content: center;
+}
+.app .bo .chart {
+  position: relative;
+  inset: auto;
+  height: 205px;
+  margin-top: 16px;
+  grid-template-columns: 34px minmax(0, 1fr);
+}
+.app .bo .tools .ibtn {
+  display: grid;
+}
+@media (max-width: 1100px) {
+  .app .painel-grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "overview overview"
+      "replenishment recent"
+      "composition monthly";
+  }
+}
+@media (max-width: 700px) {
+  .app {
+    gap: 12px;
+    padding: 12px 12px 24px;
+  }
+  .app .top {
+    gap: 12px;
+  }
+  .app .brand {
+    display: contents;
+  }
+  .app .brand .logo {
+    font-size: 22px;
+    order: 0;
+  }
+  .app .user {
+    order: 1;
+    gap: 8px;
+  }
+  .app .pesquisa {
+    order: 2;
+    width: 100%;
+  }
+  .app .brand .search {
+    width: 100%;
+  }
+  .app .barra-painel {
+    gap: 10px;
+  }
+  .app .rail {
+    order: 0;
+    width: 100% !important;
+  }
+  .app .rail ul {
+    width: max-content;
+  }
+  .app .rail button {
+    padding: 0 10px;
+    height: 38px;
+  }
+  .app .chips {
+    order: 1;
+  }
+  .app .painel-grade {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "overview" "replenishment" "composition" "monthly" "recent";
+    gap: 12px;
+  }
+  .app .painel-grade .card {
+    padding: 14px;
+  }
+  .app .grid4 {
+    grid-template-rows: repeat(2, minmax(132px, 1fr));
+    gap: 8px;
+  }
+  .app .tile {
+    padding: 10px;
+  }
+  .app .bo {
+    min-height: 0;
+  }
+  .app .bo .chart {
+    height: 190px;
+  }
+  .app .bo .tools .ibtn {
+    display: none;
+  }
+}
+@media (max-width: 355px) {
+  .app .tile {
+    padding: 7px;
+  }
+  .app .brand .logo {
+    font-size: 19px;
+  }
+}
+.app .top .pesquisa {
+  position: relative;
+  inset: auto;
+  width: min(390px, 100%);
+  z-index: 8;
+}
+.app .brand .search {
+  width: 100%;
+}
+.app .bo .chart {
+  margin-top: 30px;
+}
+@media (max-width: 700px) {
+  .app .top .pesquisa {
+    width: 100%;
+  }
+  .app .rail ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+  }
+  .app .rail button {
+    width: 100%;
+    padding: 0 6px;
+    gap: 5px;
+  }
+  .app .rail button span {
+    font-size: 12px;
+  }
+  .app .rail button svg {
+    width: 16px;
+    height: 16px;
+  }
+  .app .bo .chart {
+    margin-top: 26px;
+  }
+}
+@media (max-width: 380px) {
+  .app .rail ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.app .bo .chart {
+  margin-top: 48px;
+}

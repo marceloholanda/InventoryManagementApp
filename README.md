@@ -1,6 +1,6 @@
 # Inventário BNB
 
-Aplicação de estoque em português com React, Vite e Supabase. A página inicial exige autenticação por e-mail e senha. A conta autenticada vê apenas os próprios dados.
+Aplicação de estoque em português com React, Vite e Supabase. A paisagem aparece na tela de entrada. O painel usa fundo sólido. A página inicial exige autenticação por e-mail e senha. A conta autenticada vê apenas os próprios dados.
 
 ## Operação
 
@@ -22,3 +22,7 @@ As verificações locais são `npm run typecheck`, `npm test` e `npm run build`.
 As migrações em `supabase/migrations` definem o modelo de estoque. As tabelas usam RLS por proprietário. As operações que modificam saldos são funções transacionais no banco. A API pública delega as gravações a funções privadas que conferem a identidade de quem está conectado. As sessões antigas de autenticação não são necessárias para a migração.
 
 A Cloudflare Pages acompanha o ramo `main`, executa `npm run build` e serve `dist`. As versões de prévia e produção usam variáveis configuradas no serviço. O repositório não contém os dados operacionais, as credenciais da operadora ou os backups.
+
+## Atividade automática
+
+O Worker em `ops/supabase-activity` consulta uma tabela exclusiva do Supabase a cada seis horas. Consulte o README dessa pasta para detalhes.

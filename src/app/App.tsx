@@ -25,7 +25,7 @@ import {
 import { Toaster, toast } from "sonner";
 import { LoginForm } from "./components/LoginForm";
 import { AlterarSenhaDialog } from "./components/AlterarSenhaDialog";
-import { Vinhedo, Pino } from "./components/Vinhedo";
+import { Vinhedo } from "./components/Vinhedo";
 import { Painel } from "./components/Painel";
 import { PainelEstoque } from "./components/PainelEstoque";
 import { PainelMovimentacao } from "./components/PainelMovimentacao";
@@ -190,94 +190,6 @@ function Sistema({
   );
   return (
     <main className="app">
-      <Vinhedo
-        pinos={
-          base && (
-            <>
-              <Pino
-                n={1}
-                titulo="Estoque"
-                sub={ativos.length + " produtos"}
-                onClick={() => abrir({ tela: "estoque" })}
-              />
-              <Pino
-                n={2}
-                titulo="Reposição"
-                sub={
-                  alertas.length +
-                  " " +
-                  (alertas.length === 1 ? "item" : "itens")
-                }
-                onClick={() => abrir({ tela: "alertas" })}
-              />
-              <Pino
-                n={3}
-                titulo="Movimentação"
-                sub="Registrar"
-                onClick={() => editar({ modo: "entrada" })}
-              />
-            </>
-          )
-        }
-      >
-        {base && (
-          <>
-            <div className="chips">
-              <button
-                className="lchip"
-                disabled={bloqueado}
-                onClick={() => editar({ modo: "entrada" })}
-              >
-                <ArrowDownLeft />
-                Entrada
-              </button>
-              <button
-                className="lchip"
-                disabled={bloqueado}
-                onClick={() => editar({ modo: "saida" })}
-              >
-                <ArrowUpRight />
-                Saída
-              </button>
-            </div>
-            <nav className="rail" aria-label="Navegação">
-              <ul>
-                <li>
-                  <button
-                    className={!lista ? "on" : ""}
-                    aria-label="Visão geral"
-                    onClick={() => {
-                      abrir();
-                      atualizarManual();
-                    }}
-                  >
-                    <LayoutGrid />
-                    <span>Visão geral</span>
-                  </button>
-                </li>
-                {rotas.map((tela) => {
-                  const { nome, icone: Icone } = telas[tela];
-                  return (
-                    <li key={tela}>
-                      <button
-                        className={lista?.tela === tela ? "on" : ""}
-                        aria-label={nome}
-                        onClick={() => abrir({ tela })}
-                      >
-                        <Icone />
-                        {tela === "alertas" && !!alertas.length && (
-                          <i className="bdg" />
-                        )}
-                        <span>{nome}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-          </>
-        )}
-      </Vinhedo>
       <header className="top">
         <div className="brand">
           <Marca />
@@ -372,7 +284,68 @@ function Sistema({
           </div>
         </div>
       </header>
-      {base && <Painel {...ctx} />}
+      {base && (
+        <>
+          <div className="barra-painel">
+            <div className="chips">
+              <button
+                className="lchip"
+                disabled={bloqueado}
+                onClick={() => editar({ modo: "entrada" })}
+              >
+                <ArrowDownLeft />
+                Entrada
+              </button>
+              <button
+                className="lchip"
+                disabled={bloqueado}
+                onClick={() => editar({ modo: "saida" })}
+              >
+                <ArrowUpRight />
+                Saída
+              </button>
+            </div>
+            <nav className="rail" aria-label="Navegação">
+              <ul>
+                <li>
+                  <button
+                    className={!lista ? "on" : ""}
+                    aria-label="Visão geral"
+                    onClick={() => {
+                      abrir();
+                      atualizarManual();
+                    }}
+                  >
+                    <LayoutGrid />
+                    <span>Visão geral</span>
+                  </button>
+                </li>
+                {rotas.map((tela) => {
+                  const { nome, icone: Icone } = telas[tela];
+                  return (
+                    <li key={tela}>
+                      <button
+                        className={lista?.tela === tela ? "on" : ""}
+                        aria-label={nome}
+                        onClick={() => abrir({ tela })}
+                      >
+                        <Icone />
+                        {tela === "alertas" && !!alertas.length && (
+                          <i className="bdg" />
+                        )}
+                        <span>{nome}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          </div>
+          <div className="painel-grade">
+            <Painel {...ctx} />
+          </div>
+        </>
+      )}
       {(!base || falha) && <div className="fundo-estado">{placa}</div>}
       {lista && (
         <Janela
